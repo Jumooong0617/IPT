@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>To My Valentine</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Hangyaboly&family=Pacifico&display=swap" rel="stylesheet" />
+
+<!-- Stylesheet -->
+<link rel="stylesheet" href="css/styles.css" />
+<style>
+    body {
+        background: url('images/image.png') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+</head>
+
+<body>
+<!-- Floating hearts background -->
+<div class="floating-hearts">
+    <div class="floating-heart" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="floating-heart" style="left: 20%; animation-delay: 2s;">💕</div>
+    <div class="floating-heart" style="left: 30%; animation-delay: 4s;">💖</div>
+    <div class="floating-heart" style="left: 40%; animation-delay: 1s;">❤️</div>
+    <div class="floating-heart" style="left: 50%; animation-delay: 3s;">💕</div>
+    <div class="floating-heart" style="left: 60%; animation-delay: 5s;">💖</div>
+    <div class="floating-heart" style="left: 70%; animation-delay: 2.5s;">❤️</div>
+    <div class="floating-heart" style="left: 80%; animation-delay: 4.5s;">💕</div>
+    <div class="floating-heart" style="left: 90%; animation-delay: 1.5s;">💖</div>
+</div>
+
+<div class="wrapper" id="wrapper">
+
+    <!-- MAILBOX -->
+    <div class="mailbox" id="mailbox" onclick="shootLetter()">
+        <div class="mail-notification">
+            <div class="mail-notification-text">
+                Seems like you have a mail!<br>
+                Click to open it 💌
+            </div>
+        </div>
+        <div class="mailbox-body">
+            <div class="mailbox-flag"></div>
+            <div class="mailbox-front">
+                <div class="mailbox-door"></div>
+            </div>
+        </div>
+        <div class="mailbox-post"></div>
+    </div>
+
+    <!-- LETTER (partially visible) -->
+    <div class="letter" id="letter" onclick="openLetter()">
+        <div class="letter-content">
+            <h4>To the love of my life</h4>
+            <h2>Margaret Mave A. Hufana</h2>
+            <p style="font-family: 'Hangyaboly', cursive; font-size: 16px; color: #8b0000; margin-top: 15px;">Click to read...</p>
+        </div>
+    </div>
+
+    <!-- CARD -->
+    <div class="card" id="card">
+        <!-- Paginated Content -->
+        <div class="card-content">
+            
+            <!-- PAGE 1: OPENING MESSAGE CARD -->
+            <div class="page active" id="page1">
+                <div class="page-decoration">✿ ❀ ✿</div>
+                <div class="message-container">
+                    <span class="greeting">To My Dearest Margaret,</span>
+                    <p class="message">Before everything starts, I just want to thank you for accepting me, for being patient with me, and for choosing to be with me through all of life's ups and downs.</p>
+                    <p class="message">These past five years with you have been filled with countless moments of joy, laughter, adventure, and love. You've been my rock, my inspiration, and my greatest blessing.</p>
+                    <p class="message">Every day with you feels like a gift. Your smile brightens my darkest days, your laugh is my favorite sound, and your love is my greatest treasure.</p>
+                    <p class="message">Thank you for choosing me, for loving me, for believing in us. Thank you for five incredible years of memories that I'll cherish forever.</p>
+                    <p class="message" style="font-size: 26px; color: #e59220; margin-top: 30px;">Here's to us, and to all the beautiful years ahead... ❤️</p>
+                </div>
+                <div class="page-decoration">✿ ❀ ✿</div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="nextPage(); event.stopPropagation();">Continue →</button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: PERSONAL MESSAGE -->
+            <div class="page" id="page2">
+                <div class="page-decoration">✿ ❀ ✿</div>
+                <div class="message-container">
+                    <span class="greeting">My Dearest, Margaret,</span>
+                    <p class="message">Happy Valentines Day, my love!!! Hearts day is almost here, and I cant wait to spend it with you again!</p>
+                    <p class="message">You make every day brighter, and loving you is my favorite thing. I'm so thankful to have you as my partner. I'm so excited to create more beautiful memories with you.</p>
+                    <p class="message">With all that being said I just have one simple but heartfelt question to ask you...</p>
+                </div>
+                <div class="page-decoration">✿ ❀ ✿</div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="prevPage(); event.stopPropagation();">← Back</button>
+                    <button class="nav-btn" onclick="nextPage(); event.stopPropagation();">Continue →</button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: VALENTINE QUESTION -->
+            <div class="page" id="page3">
+                <div class="question-container">
+                    <svg class="curved-text" viewBox="0 0 400 100" width="400" height="100">
+                        <path id="curve" d="M 50,80 Q 200,20 350,80" fill="transparent"/>
+                        <text>
+                            <textPath href="#curve" startOffset="50%" text-anchor="middle" letter-spacing="8">
+                                will you be my
+                            </textPath>
+                        </text>
+                    </svg>
+                    
+                    <div class="heart-container">
+                        <img src="images/heart.png" alt="Heart" class="heart-img" />
+                        <div class="valentine-text">Valentine?</div>
+                    </div>
+
+                    <div class="buttons">
+                        <button class="choice-btn" onclick="handleAnswer('yes'); event.stopPropagation();">YES</button>
+                        <button class="choice-btn" onclick="handleAnswer('no'); event.stopPropagation();">NO</button>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="prevPage(); event.stopPropagation();">← Back</button>
+                </div>
+            </div>
+
+            <!-- PAGE 4: UNBEATABLE GAME (Shown when NO is clicked) -->
+            <div class="page" id="page4">
+                <div class="page-decoration">🎮 🎯 🎮</div>
+                <div class="game-container">
+                    <h1 class="page-title" style="font-size: 42px;">Oh No! You Chose Wrong!</h1>
+                    <p class="game-message">To reconsider, you must win this game! 😈</p>
+                    <p class="game-message">Click the moving heart before time runs out!</p>
+                    
+                    <div class="game-stats">
+                        <div class="timer">Time: <span id="timeLeft">10</span>s</div>
+                        <div class="attempts">Attempts: <span id="attempts">0</span></div>
+                    </div>
+                    
+                    <div class="game-board" id="gameBoard">
+                        <div class="moving-heart" id="movingHeart" onclick="missedHeart()">❤️</div>
+                    </div>
+                    
+                    <div class="game-result" id="gameResult" style="display: none;">
+                        <h2 class="game-over-title">Game Over! 💔</h2>
+                        <p class="game-over-message">Oops! You couldn't catch the heart in time...</p>
+                        <p class="game-over-message">Maybe this is a sign? 😉</p>
+                        <p class="game-over-message" style="font-size: 24px; margin-top: 30px;">So... will you reconsider?</p>
+                        
+                        <div class="buttons" style="margin-top: 30px;">
+                            <button class="choice-btn" onclick="handleAnswer('yes'); event.stopPropagation();">YES, I WILL!</button>
+                            <button class="choice-btn" onclick="restartGame(); event.stopPropagation();">TRY AGAIN</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons" style="margin-top: 30px;">
+                    <button class="nav-btn" onclick="goToPage(3); event.stopPropagation();">← Skip Game</button>
+                </div>
+            </div>
+
+            <!-- PAGE 5: INTERACTIVE HEARTS (Shown when YES is clicked) -->
+            <div class="page" id="page5">
+                <div class="page-decoration">✿ ❀ ✿</div>
+                <div class="message-container">
+                    <span class="greeting">Yay! I'm So Happy!</span>
+                    <p class="message">Thank you for saying yes, my love! You've made me the happiest person in the world! ❤️</p>
+                    <p class="message">I have a few more special things prepared just for you...</p>
+                </div>
+                <div class="page-decoration">✿ ❀ ✿</div>
+
+                <div class="interactive-section">
+                    <div class="interactive-title">Click on a heart for a surprise...</div>
+                    <div class="hearts-container">
+                        <div class="heart-option" onclick="goToPage(6); event.stopPropagation();">
+                            <img src="images/heart.png" alt="Flowers" class="heart-icon" />
+                            <div class="heart-label">Surprise 1</div>
+                        </div>
+                        <div class="heart-option" onclick="goToPage(7); event.stopPropagation();">
+                            <img src="images/heart.png" alt="Song" class="heart-icon" />
+                            <div class="heart-label">Surprise 2</div>
+                        </div>
+                        <div class="heart-option" onclick="goToPage(9); event.stopPropagation();">
+                            <img src="images/heart.png" alt="Memories" class="heart-icon" />
+                            <div class="heart-label">Surprise 3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 6: FLOWERS -->
+            <div class="page" id="page6">
+                <div class="flowers-container">
+                    <h1 class="page-title">For You, My Love</h1>
+                    <div class="page-decoration">✿ ❀ ✿</div>
+                    <div class="flowers-image-container">
+                        <img src="images/flowers.png" alt="Beautiful Flowers" class="flowers-image" />
+                    </div>
+                    <p class="flowers-message">A beautiful bouquet for the most beautiful person in my life. Each flower represents a year of our love, and so much more to come.</p>
+                    <p class="flowers-message">You deserve all the flowers in the world! 💕</p>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="goToPage(5); event.stopPropagation();">← Back to Surprises</button>
+                </div>
+            </div>
+
+            <!-- PAGE 7: SONG -->
+            <div class="page" id="page7">
+                <div class="song-container">
+                    <h1 class="page-title" style="font-size: 52px;">Song For Us</h1>
+                    <div class="page-decoration">♪ ♫ ♪</div>
+                    <p class="song-message">This song reminds me of us because, despite everything we've been through, we always choose to stay by each other's side.</p>
+                    
+                    <div class="youtube-container">
+                        <iframe 
+                            width="560" 
+                            height="315"
+                            src="https://www.youtube.com/embed/l5ta60yfryc?list=RDl5ta60yfryc&start_radio=1" 
+                            title="Our Song" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <p class="song-details" style="margin-top: 35px; font-size: 20px; font-style: italic;">"Every love story is beautiful, but ours is my favorite."</p>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="goToPage(5); event.stopPropagation();">← Back to Surprises</button>
+                </div>
+            </div>
+
+            <!-- PAGE 9: MEMORY LANE -->
+            <div class="page" id="page9">
+                <h1 class="page-title">Memory Lane</h1>
+                <p class="page-subtitle">Our favorite moments together...</p>
+                <div class="page-decoration">✿ ❀ ✿</div>
+
+                <!-- Photobooth Carousel -->
+                <div class="photobooth-carousel-container">
+                    <div class="photobooth-carousel" id="photoboothCarousel">
+                        <!-- Photobooth 3 (clone for infinite) -->
+                        <div class="photobooth-strip" data-booth="3">
+                            <div class="photobooth-header">
+                                <div class="strip-label">★ PHOTOBOOTH #3 ★</div>
+                            </div>
+                            <div class="photo-frames">
+                                <div class="photo-frame">
+                                    <img src="images/booth3-photo1.jpg" alt="Booth 3 Photo 1" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth3-photo2.jpg" alt="Booth 3 Photo 2" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth3-photo3.jpg" alt="Booth 3 Photo 3" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth3-photo4.jpg" alt="Booth 3 Photo 4" class="photobooth-img" />
+                                </div>
+                            </div>
+                            <div class="photobooth-footer">
+                                <div class="footer-hearts">❤️ 💕 ❤️</div>
+                            </div>
+                        </div>
+
+                        <!-- Photobooth 1 -->
+                        <div class="photobooth-strip active" data-booth="1">
+                            <div class="photobooth-header">
+                                <div class="strip-label">★ MEMORY BOOTH #1 ★</div>
+                            </div>
+                            <div class="photo-frames">
+                                <div class="photo-frame">
+                                    <img src="images/booth1-photo1.jpg" alt="Booth 1 Photo 1" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth1-photo2.jpg" alt="Booth 1 Photo 2" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth1-photo3.jpg" alt="Booth 1 Photo 3" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth1-photo4.jpg" alt="Booth 1 Photo 4" class="photobooth-img" />
+                                </div>
+                            </div>
+                            <div class="photobooth-footer">
+                                <div class="footer-hearts">❤️ 💕 ❤️</div>
+                            </div>
+                        </div>
+
+                        <!-- Photobooth 2 -->
+                        <div class="photobooth-strip" data-booth="2">
+                            <div class="photobooth-header">
+                                <div class="strip-label">★ MEMORY BOOTH #2 ★</div>
+                            </div>
+                            <div class="photo-frames">
+                                <div class="photo-frame">
+                                    <img src="images/booth2-photo1.jpg" alt="Booth 2 Photo 1" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth2-photo2.jpg" alt="Booth 2 Photo 2" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth2-photo3.jpg" alt="Booth 2 Photo 3" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth2-photo4.jpg" alt="Booth 2 Photo 4" class="photobooth-img" />
+                                </div>
+                            </div>
+                            <div class="photobooth-footer">
+                                <div class="footer-hearts">❤️ 💕 ❤️</div>
+                            </div>
+                        </div>
+
+                        <!-- Photobooth 3 -->
+                        <div class="photobooth-strip" data-booth="3">
+                            <div class="photobooth-header">
+                                <div class="strip-label">★ MEMORY BOOTH #3 ★</div>
+                            </div>
+                            <div class="photo-frames">
+                                <div class="photo-frame">
+                                    <img src="images/booth3-photo1.jpg" alt="Booth 3 Photo 1" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth3-photo2.jpg" alt="Booth 3 Photo 2" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth3-photo3.jpg" alt="Booth 3 Photo 3" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth3-photo4.jpg" alt="Booth 3 Photo 4" class="photobooth-img" />
+                                </div>
+                            </div>
+                            <div class="photobooth-footer">
+                                <div class="footer-hearts">❤️ 💕 ❤️</div>
+                            </div>
+                        </div>
+
+                        <!-- Photobooth 1 (clone for infinite) -->
+                        <div class="photobooth-strip" data-booth="1">
+                            <div class="photobooth-header">
+                                <div class="strip-label">★ PHOTOBOOTH #1 ★</div>
+                            </div>
+                            <div class="photo-frames">
+                                <div class="photo-frame">
+                                    <img src="images/booth1-photo1.jpg" alt="Booth 1 Photo 1" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth1-photo2.jpg" alt="Booth 1 Photo 2" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth1-photo3.jpg" alt="Booth 1 Photo 3" class="photobooth-img" />
+                                </div>
+                                <div class="photo-frame">
+                                    <img src="images/booth1-photo4.jpg" alt="Booth 1 Photo 4" class="photobooth-img" />
+                                </div>
+                            </div>
+                            <div class="photobooth-footer">
+                                <div class="footer-hearts">❤️ 💕 ❤️</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="memory-lane">
+                    <!-- Memory 1 -->
+                    <div class="memory-item">
+                        <div class="polaroid">
+                            <img src="images/booth1-photo1.jpg" alt="Memory 1" class="memory-photo" />
+                            <div class="polaroid-caption">Late Night Dates</div>
+                        </div>
+                        <div class="chat-bubble">Our late night pictures everytime I visit you making each day I visit you memorable.❤️</div>
+                    </div>
+
+                    <!-- Memory 2 -->
+                    <div class="memory-item">
+                        <div class="polaroid">
+                            <img src="images/memory2.png" alt="Memory 2" class="memory-photo" />
+                            <div class="polaroid-caption">Birthday Photobooths</div>
+                        </div>
+                        <div class="chat-bubble">Our birthday photobooths! Making our birthdays more special together. 💖</div>
+                    </div>
+
+                    <!-- Memory 3 -->
+                    <div class="memory-item">
+                        <div class="polaroid">
+                            <img src="images/memory3.png" alt="Memory 3" class="memory-photo" />
+                            <div class="polaroid-caption">Unplanned Dates</div>
+                        </div>
+                        <div class="chat-bubble">Our unplanned dates are the best kind of dates! You make even the most spontaneous moments feel perfect. 🌟</div>
+                    </div>
+
+                    <!-- Memory 4 -->
+                    <div class="memory-item">
+                        <div class="polaroid">
+                            <img src="memory4.jpg" alt="Memory 4" class="memory-photo" />
+                            <div class="polaroid-caption">Year 4</div>
+                        </div>
+                        <div class="chat-bubble">This moment right here - pure happiness. That's what you bring to my life every single day. 💕</div>
+                    </div>
+
+                    <!-- Memory 5 -->
+                    <div class="memory-item">
+                        <div class="polaroid">
+                            <img src="memory5.jpg" alt="Memory 5" class="memory-photo" />
+                            <div class="polaroid-caption">Year 5</div>
+                        </div>
+                        <div class="chat-bubble">Five years and counting! Here's to forever with you, my love. 💖</div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="goToPage(5); event.stopPropagation();">← Back to Surprises</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+let currentPage = 1;
+let gameTimer = null;
+let timeLeft = 10;
+let attempts = 0;
+let heartMoveInterval = null;
+
+function shootLetter() {
+    document.getElementById('wrapper').classList.add('letter-shoot');
+}
+
+function openLetter() {
+    if (!document.getElementById('wrapper').classList.contains('letter-shoot')) {
+        return;
+    }
+    
+    document.getElementById('wrapper').classList.add('letter-open');
+    showPage(1);
+    
+    setTimeout(initializeCarousel, 100);
+}
+
+function showPage(pageNum) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    
+    const page = document.getElementById('page' + pageNum);
+    if (page) {
+        page.classList.add('active');
+        currentPage = pageNum;
+        
+        document.getElementById('card').scrollTop = 0;
+        
+        // Initialize game when showing page 4
+        if (pageNum === 4) {
+            setTimeout(startGame, 500);
+        }
+    }
+}
+
+function nextPage() {
+    if (currentPage < 9) {
+        showPage(currentPage + 1);
+    }
+}
+
+function prevPage() {
+    if (currentPage > 1) {
+        showPage(currentPage - 1);
+    }
+}
+
+function goToPage(pageNum) {
+    showPage(pageNum);
+}
+
+function handleAnswer(answer) {
+    if (answer === 'yes') {
+        goToPage(5);
+    } else {
+        goToPage(4);
+    }
+}
+
+// Game Functions
+function startGame() {
+    // Reset game state
+    timeLeft = 10;
+    attempts = 0;
+    document.getElementById('timeLeft').textContent = timeLeft;
+    document.getElementById('attempts').textContent = attempts;
+    document.getElementById('gameResult').style.display = 'none';
+    document.getElementById('gameBoard').style.display = 'block';
+    
+    // Start timer
+    clearInterval(gameTimer);
+    gameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timeLeft').textContent = timeLeft;
+        
+        if (timeLeft <= 0) {
+            endGame();
+        }
+    }, 1000);
+    
+    // Start moving heart
+    moveHeart();
+    clearInterval(heartMoveInterval);
+    heartMoveInterval = setInterval(moveHeart, 800);
+}
+
+function moveHeart() {
+    const heart = document.getElementById('movingHeart');
+    const board = document.getElementById('gameBoard');
+    
+    const maxX = board.offsetWidth - 60;
+    const maxY = board.offsetHeight - 60;
+    
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+    
+    heart.style.left = randomX + 'px';
+    heart.style.top = randomY + 'px';
+}
+
+function missedHeart() {
+    attempts++;
+    document.getElementById('attempts').textContent = attempts;
+    
+    // Make it extra frustrating by speeding up
+    if (attempts > 3) {
+        clearInterval(heartMoveInterval);
+        heartMoveInterval = setInterval(moveHeart, 500);
+    }
+}
+
+function endGame() {
+    clearInterval(gameTimer);
+    clearInterval(heartMoveInterval);
+    
+    document.getElementById('gameBoard').style.display = 'none';
+    document.getElementById('gameResult').style.display = 'block';
+}
+
+function restartGame() {
+    startGame();
+}
+
+// Photobooth Carousel
+let currentBoothIndex = 1;
+let isDragging = false;
+let startPos = 0;
+let currentTranslate = 0;
+let prevTranslate = 0;
+let animationID = 0;
+let carouselInitialized = false;
+let autoScrollInterval = null;
+
+function initializeCarousel() {
+    if (carouselInitialized) return;
+    
+    const carousel = document.getElementById('photoboothCarousel');
+    if (!carousel) return;
+    
+    const strips = carousel.querySelectorAll('.photobooth-strip');
+    const itemWidth = 310;
+
+    currentTranslate = -itemWidth;
+    prevTranslate = -itemWidth;
+    carousel.style.transform = `translateX(${currentTranslate}px)`;
+
+    startAutoScroll();
+
+    carousel.addEventListener('mousedown', dragStart);
+    carousel.addEventListener('touchstart', dragStart);
+    carousel.addEventListener('mouseup', dragEnd);
+    carousel.addEventListener('touchend', dragEnd);
+    carousel.addEventListener('mousemove', drag);
+    carousel.addEventListener('touchmove', drag);
+    carousel.addEventListener('mouseleave', dragEnd);
+
+    function startAutoScroll() {
+        if (autoScrollInterval) {
+            clearInterval(autoScrollInterval);
+        }
+        
+        autoScrollInterval = setInterval(() => {
+            if (!isDragging) {
+                currentTranslate -= 1;
+                carousel.style.transition = 'none';
+                carousel.style.transform = `translateX(${currentTranslate}px)`;
+                
+                if (currentTranslate <= -(itemWidth * 4)) {
+                    currentTranslate = -itemWidth;
+                    currentBoothIndex = 1;
+                }
+                
+                const centerPosition = Math.abs(currentTranslate);
+                const newActiveIndex = Math.round(centerPosition / itemWidth);
+                
+                if (newActiveIndex !== currentBoothIndex && newActiveIndex < strips.length) {
+                    currentBoothIndex = newActiveIndex;
+                    updateActiveStrip();
+                }
+                
+                prevTranslate = currentTranslate;
+            }
+        }, 20);
+    }
+
+    function dragStart(e) {
+        isDragging = true;
+        startPos = getPositionX(e);
+        carousel.style.cursor = 'grabbing';
+        if (autoScrollInterval) {
+            clearInterval(autoScrollInterval);
+        }
+    }
+
+    function drag(e) {
+        if (isDragging) {
+            const currentPosition = getPositionX(e);
+            currentTranslate = prevTranslate + currentPosition - startPos;
+            carousel.style.transition = 'none';
+            carousel.style.transform = `translateX(${currentTranslate}px)`;
+        }
+    }
+
+    function dragEnd() {
+        if (!isDragging) return;
+        
+        isDragging = false;
+        carousel.style.cursor = 'grab';
+        
+        const movedBy = currentTranslate - prevTranslate;
+        
+        if (Math.abs(movedBy) > 50) {
+            if (movedBy < 0) {
+                currentBoothIndex++;
+            } else {
+                currentBoothIndex--;
+            }
+        }
+        
+        if (currentBoothIndex >= strips.length - 1) {
+            currentBoothIndex = 1;
+            currentTranslate = -itemWidth;
+            carousel.style.transition = 'none';
+            carousel.style.transform = `translateX(${currentTranslate}px)`;
+        } else if (currentBoothIndex <= 0) {
+            currentBoothIndex = strips.length - 2;
+            currentTranslate = -(strips.length - 2) * itemWidth;
+            carousel.style.transition = 'none';
+            carousel.style.transform = `translateX(${currentTranslate}px)`;
+        } else {
+            currentTranslate = -currentBoothIndex * itemWidth;
+            carousel.style.transition = 'transform 0.3s ease-out';
+            carousel.style.transform = `translateX(${currentTranslate}px)`;
+        }
+        
+        prevTranslate = currentTranslate;
+        updateActiveStrip();
+        
+        setTimeout(startAutoScroll, 500);
+    }
+
+    function getPositionX(e) {
+        return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+    }
+
+    function updateActiveStrip() {
+        strips.forEach((strip, index) => {
+            strip.classList.remove('active');
+            if (index === currentBoothIndex) {
+                strip.classList.add('active');
+            }
+        });
+    }
+    
+    carouselInitialized = true;
+}
+</script>
+</body>
+</html>
